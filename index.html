@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>happy birthday or whatever</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Bebas+Neue&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #f5f0e8;
+      --ink: #1a1a1a;
+      --yellow: #f0e040;
+      --red: #e02020;
+      --muted: #888;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Space Mono', monospace;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1.5rem;
+      gap: 1rem;
+    }
+
+    /* ticker tape */
+    .ticker-wrap {
+      width: 100%;
+      background: var(--ink);
+      color: var(--yellow);
+      overflow: hidden;
+      padding: .5rem 0;
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 10;
+      font-size: .75rem;
+      letter-spacing: .1em;
+    }
+    .ticker {
+      display: inline-block;
+      white-space: nowrap;
+      animation: ticker 18s linear infinite;
+    }
+    @keyframes ticker {
+      from { transform: translateX(100vw); }
+      to   { transform: translateX(-100%); }
+    }
+
+    /* card */
+    .card {
+      margin-top: 3rem;
+      border: 3px solid var(--ink);
+      max-width: 500px;
+      width: 100%;
+      background: white;
+      box-shadow: 6px 6px 0 var(--ink);
+      animation: dropin .6s cubic-bezier(.22,1,.36,1) both;
+    }
+    @keyframes dropin {
+      from { opacity: 0; transform: translateY(-30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .card-header {
+      background: var(--yellow);
+      border-bottom: 3px solid var(--ink);
+      padding: 1rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .card-header span {
+      font-size: .7rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .card-header .dots span {
+      display: inline-block;
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      border: 2px solid var(--ink);
+      margin-left: 5px;
+    }
+
+    .card-body { padding: 2.5rem 2rem; }
+
+    h1 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(3rem, 12vw, 5.5rem);
+      line-height: .95;
+      letter-spacing: .02em;
+      margin-bottom: 1.5rem;
+    }
+
+    h1 .small {
+      display: block;
+      font-family: 'Space Mono', monospace;
+      font-size: clamp(.7rem, 2.5vw, .9rem);
+      font-weight: 400;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: .3rem;
+    }
+
+    h1 .name {
+      color: var(--red);
+      display: block;
+    }
+
+    .message {
+      font-size: .88rem;
+      line-height: 1.9;
+      color: #333;
+      border-left: 3px solid var(--yellow);
+      padding-left: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .message s {
+      color: var(--muted);
+    }
+
+    /* stats */
+    .stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+      border: 2px solid var(--ink);
+      margin-bottom: 2rem;
+    }
+
+    .stat {
+      padding: .9rem 1rem;
+      border-right: 2px solid var(--ink);
+      border-bottom: 2px solid var(--ink);
+    }
+    .stat:nth-child(2n) { border-right: none; }
+    .stat:nth-last-child(-n+2) { border-bottom: none; }
+
+    .stat-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2rem;
+      line-height: 1;
+    }
+    .stat-label {
+      font-size: .65rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: .2rem;
+    }
+
+    /* button */
+    .btn {
+      display: block;
+      width: 100%;
+      padding: 1rem;
+      background: var(--ink);
+      color: var(--yellow);
+      font-family: 'Space Mono', monospace;
+      font-size: .85rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      border: none;
+      cursor: pointer;
+      transition: background .15s, color .15s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn:hover { background: var(--red); color: white; }
+
+    /* footnote */
+    .footnote {
+      font-size: .7rem;
+      color: var(--muted);
+      text-align: center;
+      font-style: italic;
+      max-width: 500px;
+    }
+
+    /* confetti (minimal, ironic) */
+    #canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* response area */
+    .response {
+      display: none;
+      margin-top: 1rem;
+      padding: 1rem;
+      border: 2px solid var(--ink);
+      background: var(--yellow);
+      font-size: .8rem;
+      line-height: 1.7;
+      max-width: 500px;
+      width: 100%;
+      box-shadow: 4px 4px 0 var(--ink);
+    }
+    .response.show { display: block; animation: dropin .4s ease both; }
+  </style>
+</head>
+<body>
+
+<canvas id="canvas"></canvas>
+
+<div class="ticker-wrap">
+  <div class="ticker">
+    🎂 &nbsp; ALERT: REKIS IS OLDER NOW &nbsp; — &nbsp; ANOTHER YEAR SURVIVED &nbsp; — &nbsp; AGING CONTINUES AS SCHEDULED &nbsp; — &nbsp; THE EARTH COMPLETED ANOTHER LAP &nbsp; — &nbsp; CONGRATULATIONS, WE GUESS &nbsp; — &nbsp; 🎂 &nbsp; ALERT: REKIS IS OLDER NOW &nbsp; — &nbsp; ANOTHER YEAR SURVIVED &nbsp; — &nbsp; AGING CONTINUES AS SCHEDULED &nbsp; —
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-header">
+    <span>annual reminder</span>
+    <div class="dots">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+  <div class="card-body">
+    <h1>
+      <span class="small">the day has come </span>
+      happy bday
+      <span class="name">Rekis.</span>
+    </h1>
+
+    <p class="message">
+      You're another year older, which is <s>not so sigma</s> wonderful.<br>
+      We got you this website instead of slaps.<br>
+      It took, like, <s>hours</s> minutes. You're welcome.<br>
+      Genuinely though, try not to think about how i made this.
+    </p>
+
+    <div class="stats">
+      <div class="stat">
+        <div class="stat-num">1</div>
+        <div class="stat-label">day older than yesterday</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">∞</div>
+        <div class="stat-label">candles you'll fail to blow out</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">0</div>
+        <div class="stat-label">valid excuses left for anything</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">100%</div>
+        <div class="stat-label">chance of unsolicited age jokes</div>
+      </div>
+    </div>
+
+    <button class="btn" onclick="celebrate()">press for mandatory celebration</button>
+  </div>
+</div>
+
+<div class="response" id="response">
+  🎊 &nbsp; There. Celebrated. Happy? <br>
+  Okay fine you actually are kind of sigma
+</div>
+
+<p class="footnote">* no feelings were considered in the making of this website. happy birthday rekis.</p>
+
+<script>
+  const canvas = document.getElementById('canvas');
+  const ctx = canvas.getContext('2d');
+  let particles = [];
+
+  function resize() { canvas.width = innerWidth; canvas.height = innerHeight; }
+  resize(); window.addEventListener('resize', resize);
+
+  // ironic confetti — just black and yellow squares, brutalist
+  function spawn(n) {
+    for (let i = 0; i < n; i++) {
+      particles.push({
+        x: Math.random() * innerWidth,
+        y: -10,
+        vx: (Math.random() - .5) * 3,
+        vy: 2 + Math.random() * 4,
+        size: 5 + Math.random() * 8,
+        color: ['#1a1a1a','#f0e040','#e02020'][Math.floor(Math.random()*3)],
+        rot: Math.random() * 360,
+        spin: (Math.random()-.5)*5,
+        life: 1,
+        decay: .004 + Math.random()*.006
+      });
+    }
+  }
+
+  function draw() {
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    particles = particles.filter(p => p.life > 0);
+    particles.forEach(p => {
+      p.x += p.vx; p.y += p.vy; p.vy += .06;
+      p.rot += p.spin; p.life -= p.decay;
+      ctx.save();
+      ctx.globalAlpha = p.life;
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.rot * Math.PI/180);
+      ctx.fillStyle = p.color;
+      ctx.fillRect(-p.size/2, -p.size/2, p.size, p.size*.5);
+      ctx.restore();
+    });
+    requestAnimationFrame(draw);
+  }
+  draw();
+
+  let celebrated = false;
+  function celebrate() {
+    spawn(celebrated ? 20 : 90);
+    document.getElementById('response').classList.add('show');
+    celebrated = true;
+  }
+</script>
+</body>
+</html>
